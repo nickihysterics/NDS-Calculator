@@ -5,7 +5,7 @@
 <h1 align="center">PyNDS</h1>
 
 <p align="center">
-  <strong>От цены — к спецификации</strong><br>
+  <strong>Расчёт стоимости и подготовка спецификации</strong><br>
   Учебно-демонстрационное настольное приложение для расчёта НДС,<br>
   работы с товарами и подготовки документов Excel и Word
 </p>
@@ -25,6 +25,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-326650?style=flat-square" alt="MIT License"></a>
   <a href="https://github.com/nickihysterics/NDS-Calculator/actions/workflows/checks.yml"><img src="https://github.com/nickihysterics/NDS-Calculator/actions/workflows/checks.yml/badge.svg" alt="Проверки проекта"></a>
 </p>
+
+<p align="center"><a href="docs/architecture.md#проверка-границ-до-округления">Проверка границ до округления · схема и проверка</a></p>
 
 ## О проекте
 
