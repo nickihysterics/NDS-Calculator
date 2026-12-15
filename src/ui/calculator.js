@@ -4,12 +4,20 @@
   const scaled = (raw, precision, maximum, fallback = null) => {
     const text = String(raw ?? "").replace(/\s/g, "").replace(",", ".");
     if (!text) return fallback;
-    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(text) || !Number.isFinite(Number(text)) || Number(text) > maximum) {
-      throw new Error(`Введите число от 0 до ${maximum.toLocaleString("ru-RU")}.`);
+    const rangeMessage = `Введите число от 0 до ${maximum.toLocaleString("ru-RU")}.`;
+    if (!/^(\d+(\.\d*)?|\.\d+)$/.test(text)) {
+      throw new Error(rangeMessage);
     }
     const [whole, fraction = ""] = text.split(".");
+    const significant = whole.replace(/^0+/, "");
+    if (significant.length > String(maximum).length) throw new Error(rangeMessage);
+    const integer = BigInt(significant || "0");
+    const limit = BigInt(maximum);
+    if (integer > limit || (integer === limit && /[1-9]/.test(fraction))) {
+      throw new Error(rangeMessage);
+    }
     const digits = fraction.padEnd(precision + 1, "0");
-    const value = BigInt(whole || "0") * (10n ** BigInt(precision)) + BigInt(digits.slice(0, precision) || "0");
+    const value = integer * (10n ** BigInt(precision)) + BigInt(digits.slice(0, precision) || "0");
     return value + (Number(digits[precision]) >= 5 ? 1n : 0n);
   };
   const decimal = (value, precision = 2) => {

@@ -13,3 +13,12 @@ test("reject zero quantity and invalid rate", () => {
   assert.throws(() => calculate({gross: "122", qty: "0"}, "22"));
   assert.throws(() => calculate({gross: "122"}, "101"));
 });
+
+test("compare decimal bounds before rounding without floating point", () => {
+  for (const gross of ["999999999.99999999", "1000000000.00"]) {
+    assert.equal(calculate({gross}, "0").gross, 100000000000n);
+  }
+  assert.throws(() => calculate({gross: "1000000000.00000001"}, "0"));
+  assert.throws(() => calculate({gross: "1", qty: "1000000.00000000001"}, "0"));
+  assert.throws(() => calculate({gross: "1"}, "100.000000000000001"));
+});
