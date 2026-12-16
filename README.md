@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/GUI-PySide6-326650?style=flat-square&amp;logo=qt&amp;logoColor=white" alt="PySide6">
   <img src="https://img.shields.io/badge/Export-XLSX%20%2B%20DOCX-326650?style=flat-square" alt="XLSX и DOCX">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-326650?style=flat-square" alt="MIT License"></a>
-  <a href="https://github.com/nickihysterics/NDS-Calculator/actions/workflows/checks.yml"><img src="https://github.com/nickihysterics/NDS-Calculator/actions/workflows/checks.yml/badge.svg" alt="Проверки проекта"></a>
+  <a href="https://github.com/nickihysterics/vat-calculator/actions/workflows/checks.yml"><img src="https://github.com/nickihysterics/vat-calculator/actions/workflows/checks.yml/badge.svg" alt="Проверки проекта"></a>
 </p>
 
 <p align="center"><a href="docs/architecture.md#проверка-границ-до-округления">Проверка границ до округления · схема и проверка</a></p>
@@ -70,8 +70,8 @@
 Нужны **Python 3.12 или 3.13**, Git и графическая среда. Интернет требуется для установки зависимостей. Команды запускайте из корня проекта.
 
 ```bash
-git clone https://github.com/nickihysterics/NDS-Calculator.git
-cd NDS-Calculator
+git clone https://github.com/nickihysterics/vat-calculator.git
+cd vat-calculator
 python -m venv .venv
 ```
 
@@ -208,6 +208,6 @@ CI запускает Python-тесты на Windows, Linux и macOS, прове
 
 ## Участие и лицензия
 
-Ошибки и предложения: [GitHub Issues](https://github.com/nickihysterics/NDS-Calculator/issues). Порядок работы описан в [CONTRIBUTING.md](CONTRIBUTING.md), изменения — в [CHANGELOG.md](CHANGELOG.md).
+Ошибки и предложения: [GitHub Issues](https://github.com/nickihysterics/vat-calculator/issues). Порядок работы описан в [CONTRIBUTING.md](CONTRIBUTING.md), изменения — в [CHANGELOG.md](CHANGELOG.md).
 
 Исходный код, документация и собственная SVG-иконка распространяются под [MIT License](LICENSE). Зависимости сохраняют свои лицензии; при распространении сборки Qt необходимо учитывать условия Qt for Python.
